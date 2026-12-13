@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
+import authRoutes from './modules/auth/auth.routes.js';
 
 const app = express();
 
@@ -10,7 +11,7 @@ app.use(express.json());
 app.get('/api/health', (req, res) => res.json({ status: 'ok', message: 'TurfConnect API running' }));
 
 // ---- module routes ----
-// (modules register their routes here)
+app.use('/api/auth', authRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
