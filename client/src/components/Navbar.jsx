@@ -16,7 +16,8 @@ export default function Navbar() {
         <Link to="/" className="brand">⚽ TurfConnect</Link>
         <nav className="nav-links">
           <NavLink to="/" end>Home</NavLink>
-
+          <NavLink to="/turfs">Turfs</NavLink>
+          {user?.role === 'owner' && <NavLink to="/owner/turfs">My Turfs</NavLink>}
         </nav>
         <div className="row">
           {user ? (
