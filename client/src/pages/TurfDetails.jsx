@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { turfApi } from '../api/turfApi';
 import { useAuth } from '../context/AuthContext';
+import ReviewSection from '../components/ReviewSection';
 
 export default function TurfDetails() {
   const { id } = useParams();
@@ -35,6 +36,7 @@ export default function TurfDetails() {
         <Link to={`/turfs/${turf._id}/book`} className="btn" style={{ marginRight: 8 }}>Book this turf</Link>
       )}
       <Link to="/turfs" className="btn btn-outline">← Back to turfs</Link>
+      <ReviewSection turfId={id} />
     </div>
   );
 }
