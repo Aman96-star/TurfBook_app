@@ -3,6 +3,7 @@ import cors from 'cors';
 import { notFound, errorHandler } from './middleware/errorHandler.js';
 import authRoutes from './modules/auth/auth.routes.js';
 import turfRoutes from './modules/turf/turf.routes.js';
+import bookingRoutes from './modules/booking/booking.routes.js';
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok', message: 'TurfConn
 // ---- module routes ----
 app.use('/api/auth', authRoutes);
 app.use('/api/turfs', turfRoutes);
+app.use('/api/bookings', bookingRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -8,6 +8,9 @@ import TurfList from './pages/TurfList';
 import TurfDetails from './pages/TurfDetails';
 import MyTurfs from './pages/owner/MyTurfs';
 import TurfForm from './pages/owner/TurfForm';
+import BookingPage from './pages/BookingPage';
+import BookingConfirmation from './pages/BookingConfirmation';
+import CustomerDashboard from './pages/CustomerDashboard';
 
 export default function App() {
   return (
@@ -22,6 +25,11 @@ export default function App() {
           <Route path="owner/turfs" element={<MyTurfs />} />
           <Route path="owner/turfs/new" element={<TurfForm />} />
           <Route path="owner/turfs/:id/edit" element={<TurfForm />} />
+        </Route>
+        <Route element={<ProtectedRoute roles={['customer']} />}>
+          <Route path="turfs/:id/book" element={<BookingPage />} />
+          <Route path="bookings/:id/confirmation" element={<BookingConfirmation />} />
+          <Route path="dashboard" element={<CustomerDashboard />} />
         </Route>
         <Route path="*" element={<p className="muted">Page not found.</p>} />
       </Route>

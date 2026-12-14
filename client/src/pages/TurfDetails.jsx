@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { turfApi } from '../api/turfApi';
+import { useAuth } from '../context/AuthContext';
 
 export default function TurfDetails() {
   const { id } = useParams();
+  const { user } = useAuth();
   const [turf, setTurf] = useState(null);
   const [error, setError] = useState('');
 
@@ -29,6 +31,9 @@ export default function TurfDetails() {
         <p className="muted">Amenities: {turf.amenities.join(', ')}</p>
       )}
       {turf.owner && <p className="muted">Listed by {turf.owner.name}</p>}
+      {(!user || user.role === 'customer') && (
+        <Link to={`/turfs/${turf._id}/book`} className="btn" style={{ marginRight: 8 }}>Book this turf</Link>
+      )}
       <Link to="/turfs" className="btn btn-outline">← Back to turfs</Link>
     </div>
   );
