@@ -19,6 +19,8 @@ export default function Navbar() {
           <NavLink to="/turfs">Turfs</NavLink>
           {user?.role === 'owner' && <NavLink to="/owner/turfs">My Turfs</NavLink>}
           {user?.role === 'customer' && <NavLink to="/dashboard">My Bookings</NavLink>}
+          {user?.role === 'owner' && <NavLink to="/owner" end>Dashboard</NavLink>}
+          {user?.role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
         </nav>
         <div className="row">
           {user ? (
