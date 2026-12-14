@@ -23,6 +23,9 @@ export default function BookingConfirmation() {
       <p>{formatDate(booking.date)}<br />{formatSlot(booking.slot)}</p>
       <p>Amount: <strong>{inr(booking.amount)}</strong></p>
       <p className="muted">Booking ID: {booking._id}</p>
+      {booking.status === 'pending' && (
+        <Link to={`/checkout/${booking._id}`} className="btn" style={{ marginRight: 8 }}>Pay now</Link>
+      )}
       <Link to="/dashboard" className="btn">Go to my bookings</Link>
     </div>
   );

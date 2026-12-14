@@ -54,6 +54,7 @@ export default function CustomerDashboard() {
                   <td>{inr(b.amount)}</td>
                   <td><span className={`badge ${statusClass(b.status)}`}>{b.status}</span></td>
                   <td className="row">
+                    {b.status === 'pending' && <Link to={`/checkout/${b._id}`} className="btn btn-sm">Pay now</Link>}
                     {b.active && <button className="btn btn-danger btn-sm" onClick={() => setToCancel(b)}>Cancel</button>}
                   </td>
                 </tr>

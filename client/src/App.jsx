@@ -11,6 +11,7 @@ import TurfForm from './pages/owner/TurfForm';
 import BookingPage from './pages/BookingPage';
 import BookingConfirmation from './pages/BookingConfirmation';
 import CustomerDashboard from './pages/CustomerDashboard';
+import Checkout from './pages/Checkout';
 
 export default function App() {
   return (
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="turfs/:id/book" element={<BookingPage />} />
           <Route path="bookings/:id/confirmation" element={<BookingConfirmation />} />
           <Route path="dashboard" element={<CustomerDashboard />} />
+          <Route path="checkout/:bookingId" element={<Checkout />} />
         </Route>
         <Route path="*" element={<p className="muted">Page not found.</p>} />
       </Route>

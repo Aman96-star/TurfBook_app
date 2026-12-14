@@ -4,6 +4,15 @@ import ApiError from '../../utils/ApiError.js';
 import asyncHandler from '../../utils/asyncHandler.js';
 import { todayIST, currentHourIST, isValidDate } from '../../utils/date.js';
 
+const HOLD_MINUTES = 10;
+
+// Unpaid (pending) bookings release their slot after HOLD_MINUTES
+const releaseExpiredPending = () =>
+  Booking.updateMany(
+    { status: 'pending', active: true, createdAt: { $lt: new Date(Date.now() - HOLD_MINUTES * 60 * 1000) } },
+    { status: 'cancelled', active: false }
+  );
+
 const slotLabel = (h) => `${String(h).padStart(2, '0')}:00 - ${String(h + 1).padStart(2, '0')}:00`;
 
 const getBookableTurf = async (turfId) => {
@@ -22,6 +31,7 @@ export const getAvailability = asyncHandler(async (req, res) => {
   const { turfId, date } = req.query;
   if (!turfId || !isValidDate(date)) throw new ApiError(400, 'turfId and date (YYYY-MM-DD) are required');
 
+  await releaseExpiredPending();
   const turf = await getBookableTurf(turfId);
   const booked = await Booking.find({ turf: turf._id, date, active: true }).select('slot');
   const taken = new Set(booked.map((b) => b.slot));
@@ -41,6 +51,7 @@ export const createBooking = asyncHandler(async (req, res) => {
     throw new ApiError(400, 'turfId, date (YYYY-MM-DD) and slot are required');
   }
 
+  await releaseExpiredPending();
   const turf = await getBookableTurf(turfId);
   if (slot < turf.openHour || slot >= turf.closeHour) throw new ApiError(400, 'Slot is outside turf timings');
   if (isPast(date, slot)) throw new ApiError(400, 'You cannot book a slot in the past');
@@ -49,7 +60,7 @@ export const createBooking = asyncHandler(async (req, res) => {
   }
 
   try {
-    const booking = await Booking.create({ turf: turf._id, user: req.user._id, date, slot, amount: turf.pricePerHour, status: 'confirmed' });
+    const booking = await Booking.create({ turf: turf._id, user: req.user._id, date, slot, amount: turf.pricePerHour, status: 'pending' });
     res.status(201).json({ success: true, booking });
   } catch (err) {
     // Two users clicked at the same time: the unique index rejects the second one
