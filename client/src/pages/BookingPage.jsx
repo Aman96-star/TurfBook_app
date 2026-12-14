@@ -35,7 +35,7 @@ export default function BookingPage() {
     setSaving(true);
     try {
       const { data } = await bookingApi.create({ turfId: id, date, slot: selected });
-      navigate(`/bookings/${data.booking._id}/confirmation`);
+      navigate(`/checkout/${data.booking._id}`);
     } catch (e) {
       setError(e.message);
       // refresh so a slot someone else just took shows as unavailable
@@ -65,7 +65,7 @@ export default function BookingPage() {
         </div>
       )}
       <button className="btn" style={{ marginTop: 16 }} disabled={selected === null || saving} onClick={book}>
-        {saving ? 'Booking…' : 'Confirm booking'}
+        {saving ? 'Holding slot…' : 'Continue to payment'}
       </button>
     </div>
   );
