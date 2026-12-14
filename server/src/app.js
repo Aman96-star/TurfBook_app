@@ -4,6 +4,7 @@ import { notFound, errorHandler } from './middleware/errorHandler.js';
 import authRoutes from './modules/auth/auth.routes.js';
 import turfRoutes from './modules/turf/turf.routes.js';
 import bookingRoutes from './modules/booking/booking.routes.js';
+import paymentRoutes from './modules/payment/payment.routes.js';
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok', message: 'TurfConn
 app.use('/api/auth', authRoutes);
 app.use('/api/turfs', turfRoutes);
 app.use('/api/bookings', bookingRoutes);
+app.use('/api/payments', paymentRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
