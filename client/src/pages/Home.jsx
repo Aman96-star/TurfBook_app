@@ -7,7 +7,7 @@ export default function Home() {
         <h1>Book your turf in minutes</h1>
         <p className="muted">Football, cricket, badminton and more near HITEC City &amp; Madhapur.</p>
         <div className="row">
-          <Link to="/register" className="btn btn-outline">Get started</Link>
+          <Link to="/turfs" className="btn">Browse turfs</Link> <Link to="/register" className="btn btn-outline">Get started</Link>
         </div>
       </section>
       <div className="grid">
